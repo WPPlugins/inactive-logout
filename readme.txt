@@ -1,10 +1,10 @@
 === Inactive Logout ===
 Contributors: j__3rk
 Tags: logout, inactive user, idle, idle logout, idle user, auto logout, autologout, inactive, inactive, automatic logout, multisite autologout, multisite inactive logout, multisite inactive user, multisite, concurrent logout, multiple sessions, multiple user logout, concurrent login
-Donate link: https://deepenbajracharya.com.np/say-hello/
-Requires at least: 4.5.2
-Tested up to: 4.8
-Stable tag: 1.5.0
+Donate link: https://deepenbajracharya.com.np/donate/
+Requires at least: 4.6.0
+Tested up to: 5.7
+Stable tag: 1.9.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,29 +12,52 @@ Logs out users within defined time when inactive. Modify to show only wake up me
 
 == Description ==
 
-Make your WP account secure from snoopers, friends to protect your data by assuring auto log out system within a certain defined time. This will help you keep safe from any users using same machine to access your account in case you are away and forgot to logout and kept your site logged open.
+Protect your WordPress users' sessions from shoulder surfers and snoopers!
 
-Simple but works efficiently. Nothing much to explain on plugin use. As its simple to use. You can find inactive settings under settings menu in admin dashboard.
+Use the Inactive Logout plugin to automatically terminate idle user sessions, thus protecting the site if the users leave unattended sessions.
+
+The plugin is very easy to configure and use. Once you install and activate the plugin simply configure the idle timeout from the plugin settings. So now any unattended idle WordPress user sessions will be terminated automatically. You can also display a custom message to idle user sessions, alerting them that the session is about to end.
 
 **Please check [changelog](https://wordpress.org/plugins/inactive-logout/#developers "Change Log") to see what is added from version 1.3.0**
 
-**Some Feature Highlights**.
+**FEATURES:**.
 
-1. Change idle timeout time.
-2. Count down of 10 seconds before actual logout. You can remove this feature if you dont want it.
-3. Add only **Wake Up!** message where user will not logout but instead a wakeup message will be shown upon inactive.
-4. Custom Popup Message.
-5. Choose to use concurrent logout functionality derived from [prevent concurrent logins](https://wordpress.org/plugins/prevent-concurrent-logins/ "Prevent Concurrent Logins") by Frankie Jarrett. Thumbs up here too !
-6. Redirect to a Different Page instead of Popup box. Create a page such as timeout page and add your content there by creating a blank template or style it as you wish according to your theme.
-7. Multiple User Role Confiurations for individual timeout and redirects.
-8. Clean UI
-9. Simple to use
-10. Multi browser tab support: Means that logout will not happen even if the user has multiple browser tabs opened and is active in certain browser tab.
-11. Logs out the session even after the browser tab is closed.
+* Change idle timeout time.
+* Count down of 10 seconds before actual logout. You can remove this feature if you dont want it.
+* Add only **Wake Up!** message where user will not logout but instead a wakeup message will be shown upon inactive.
+* Custom Popup Message.
+* Choose to use concurrent logout functionality derived from [prevent concurrent logins](https://wordpress.org/plugins/prevent-concurrent-logins/ "Prevent Concurrent Logins") by Frankie Jarrett. Thumbs up here too !
+* Redirect to a Different Page instead of Popup box. Create a page such as timeout page and add your content there by creating a blank template or style it as you wish according to your theme.
+* Multiple User Role Configurations for individual timeout and redirects.
+* Clean UI
+* Simple to use
+* Multi browser tab support: Means that logout will not happen even if the user has multiple browser tabs opened and is active in certain browser tab.
+* Multisite Support: Override all sites with one setting.
 
-In order to style dialog boxes you can use css classes. Also, works in **frontend view as well**.
+**EXTEND OTHER FEATURES:**
 
-Lemme know if there are any bugs and problems or enhancements you want to make..
+Upgrade to **[Inactive Logout Pro](https://www.codemanas.com/downloads/inactive-logout-pro/ "Inactive Logout Pro")** for:
+
+* Auto browser close logout after 2 minute of active session.
+* Override Multiple Login priority
+* Disable inactive logout for specified pages according to your need. Check this **[Documentation](https://gist.github.com/techies23/6d2852eedd6ae56c486056e021e4ee48 "documentation")** for additional post type support.
+* Multi-User configurations ( Coming Soon )
+
+> NOTE: Premium plan users will always be given highest priority over free plan users.
+
+**FILTER HOOKS:**
+
+1. add_filter('ina__redirect_message', 'callback' );
+For changing "You have been logged out because of inactivity. Please wait while we redirect you to a certain page..." this message.
+Reference: [See here](https://gist.github.com/techies23/9046a82671b994c20237a177838b70a2 "See here")
+
+2. add_filter('ina__logout_message', 'callback' );
+For changing "You have been logged out because of inactivity."
+Reference: [See here](https://gist.github.com/techies23/9046a82671b994c20237a177838b70a2 "See here")
+
+3. External Page Redirect For Custom post type pages.
+For allow of support of custom post type in page redirections use.
+Reference: [See here](https://gist.github.com/techies23/91c3144e5273ac00e51df292c4b434ac "See here")
 
 **See the [Inactive Logout](https://deepenbajracharya.com.np/wp-inactive-logout/ "Inactive Logout") homepage for further information. Contact Developer for those who need to write plugins.**
 
@@ -44,9 +67,24 @@ Lemme know if there are any bugs and problems or enhancements you want to make..
 
 == Installation ==
 
-Upload the plugin to your blog, Activate it, Load...and You're done!
+1. Upload Inactive logout or download inactive logout
+2. Activate the inactive logout from the plugins menu in WordPress
+3. Goto "Inactive Logout" settings menu inside settings menu to configure.
 
 == Frequently Asked Questions ==
+
+= Auto logut when browser close version ( in beta ) =
+
+This feature has been moved to PRO version of the plugin.
+
+= Mailpoet page not loading in wp-admin mailpoet pages after inactive logout install =
+
+Filter "ina_logout_mailpoet_conflict_fix" incase conflict happens because of inactive logout scripts on mailpoet page use this filter to disable and avoid conflict. Add filter to your functions.php file and return false.
+
+**Tested on:**
+**From file:** plugins/mailpoet/lib/Util/ConflictResolver.php version 3.46.1
+**Function:** scope public resolveStylesConflict()
+**Line: 83**
 
 = Plugin Conflicts =
 
@@ -57,10 +95,6 @@ Slim Stat Analytics: Users using "Slimstat Analytics" plugin version upto 4.6.2 
 * For Default popup customization: [Code](https://gist.github.com/techies23/e9b54467b05f25f189ed5ff52375ef41 "Default popup code")
 * For Wakeup popup customization: [Code](https://gist.github.com/techies23/546b9a85eda645207704cb9cf1cf8a9a "Wakeup popup code")
 
-= Old users upgrading to version 1.4.1 =
-
-Users might face logout after activating or deactivating the plugin. Try to login again. If this does not work out then download the latest plugin by deleting the old version.
-
 == Screenshots ==
 
 1. Showing Inactive Logout Settings Page.
@@ -69,6 +103,132 @@ Users might face logout after activating or deactivating the plugin. Try to logi
 4. Multi User Role Screen
 
 == Changelog ==
+
+= 1.9.9 =
+* Fixed: Deprecated "onReady" event warning.
+
+= 1.9.8 =
+* Fixed: Inactive logout helper functions modified and made compatible for multisite when used alongside addon version.
+* Fixed: Major Bug Fixes
+
+= 1.9.7 =
+* Removed: HTML output for popup modal in all pages.
+* Added: Ajax implementation for timeout popup.
+* Bug Fix: Multiple Browser tab support sometimes not working.
+* Bug Fix: 400 ajax call request after user has been logged out.
+* Refactored: JS scripts
+* Added: Continue without refresh button after logout to login again if users were logged out in the middle of editing a page or something. Only works in wp-admin section since adding this to frontend does not make sense.
+* Major bug fixes.
+
+= 1.9.6 =
+* WP 5.5 support
+* Updated: Static resources to be cache friendly.
+* Updated: Select2 JS library.
+
+= 1.9.5 =
+* Fixed: Mailpoet conflict resolver issue fixed. Inactive logout scripts and css not loading in mailpoet edit page backend.
+* Added: Filter "ina_logout_mailpoet_conflict_fix" incase conflict happens because of inactive logout scripts on mailpoet page use this filter to disable and avoid conflict.
+
+= 1.9.4 =
+* Fixed: Constant issue where defined constant is showing errors.
+
+= 1.9.3 =
+* Fixed: Minor JS bug fixes.
+* Added: Filter for applying custom post type pages for redirection "ina_free_get_custom_post_types".
+* Admin notice fix.
+* Language Fix.
+* Updated: Select2 Library to 4.0.12
+
+= 1.9.2 =
+* Fixed: Condition check for modal popup if inactive logout feature is disabled.
+* Fixed: Error https://wordpress.org/support/topic/fatal-error-uncaught-error-34/
+* Fixed: https://wordpress.org/support/topic/setting-message-text/
+* Added: Hooks
+* Changes: Minor bug fixes
+
+= 1.9.1 =
+* Fixed: issue with multiple browser tab
+* Fixed: JS frontend builder issue for Divi - Not tracking when on frontend builder
+* Fixed: resetTimer method not being found and js crash
+* Fixed: (Active element) When editing in wp editor or iframe countdown is not implemented.
+* Changed: Javascript code refactored
+* Removed: goActive method which was unnecessary
+
+= 1.9.0 =
+* Changed: Javascript methods changed to modular.
+* Added: Pro Tab added in settings page
+* Added: Hook priorities for ending conflicts
+* Changed: Helper function now into singleton
+* Added: SASS compilation
+* Removed: INA_VERSION constant
+* Bug Fix: Multi-Role fixes
+* Bug Fixes
+
+= 1.8.0/1.8.2 =
+* Added: Auto logout when browser is closed - follow link in the description to download beta plugin.
+* Major bug fixes
+* Code refactor
+
+= 1.7.9 =
+* Minor fixes
+
+= 1.7.8 =
+* Minor fix where scripts are prioritized.
+
+= 1.7.7 =
+* Filter Added: Two filters added for changing text when logout.
+* Removed debugger code from JS file.
+* Minor Bug Fixes
+
+= 1.7.6 =
+* Bug Fix: Advanced Management Tab not showing save changes button.
+
+= 1.7.5 =
+* Fix on minor conflict issues
+* Code Refactor
+* Text hint changes
+
+= 1.7.4 =
+* Minor Changes
+* Code Refactor
+
+= 1.7.3 =
+* Added: Works on IFRAME content now
+* Minor Changes
+* Code Refactor
+
+= 1.7.2 =
+* Bug Fixes
+* Bug Fix: Showing HTML output in gravity forms custom post type page.
+* Code Refactor
+
+= 1.7.1 =
+* Fixed a minor bug when saving settings in WP multisite network admin page.
+* Inactive setting menu hides when override option is checked for WP multisite network.
+
+= 1.7.0 =
+* Major Bug Fixes
+* Added Full Support for Multisite: Users can override one setting for all sites
+* Added Finnish Translation. Thanks to daniel
+* Changed Translation text domain
+
+= 1.6.3 =
+* Changes: Code Optimization
+* Major Bug Fixes
+* Locale Update
+
+= 1.6.1 =
+* Fixed: Activation Error Feeds
+
+= 1.6.0 =
+* Added "Disable Concurrent Logins For Certain Roles" in advanced management settings.
+* Bug Fix: Major fix that happened to update unselected user roles when trying to check a box.
+* Bug Fix: Custom URL redirect fields showing UI
+* 3 Major bug fixes
+* 5 Minor bug fixes
+
+= 1.5.1 =
+* Minor Changes.
 
 = 1.5.0 =
 * Added External Page Redirect. Select from "Redirect Page" and choose option "External Page redirect". Available only for Basic settings.
@@ -151,6 +311,18 @@ Users might face logout after activating or deactivating the plugin. Try to logi
 
 == Upgrade Notice ==
 
+= 1.7.7 =
+Upgrade to get latest stable version.
+= 1.7.2 =
+Upgrade to get latest stable version.
+= 1.7.1 =
+Upgrade to get latest stable version.
+= 1.7.0 =
+Upgrade to get latest stable version.
+= 1.6.1 - 1.6.2 =
+* Fixed activation error, upgrade to get latest stable version.
+= 1.6.0 =
+* Major improvements and fix updates, upgrade to get latest stable version.
 = 1.5.0 =
 * Major improvements and fix updates, verify change log for upgrade.
 = 1.4.5 =
