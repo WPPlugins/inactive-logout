@@ -58,10 +58,24 @@
                 </td>
             </tr>
             <tr>
+                <th scope="row"><label for="idle_countdown_timeout"><?php esc_html_e( 'Timeout Countdown Period', 'inactive-logout' ); ?></label></th>
+                <td>
+                    <input name="idle_countdown_timeout" type="number" placeholder="10" id="idle_countdown_timeout" value="<?php echo ( ! empty( $countdown_timeout ) ) ? $countdown_timeout : ''; ?>">
+                    <p class="description"><?php esc_html_e( 'Countdown before the actual logout displayed to the user in a popup (in seconds). If you set this to 0, automatically counter will be set to 10 seconds.', 'inactive-logout' ); ?></p>
+                </td>
+            </tr>
+            <tr>
                 <th scope="row"><label for="idle_disable_countdown"><?php esc_html_e( 'Disable Timeout Countdown', 'inactive-logout' ); ?></label></th>
                 <td>
                     <input name="idle_disable_countdown" type="checkbox" id="idle_disable_countdown" <?php echo ! empty( $countdown_enable ) ? 'checked' : false; ?> value="1">
                     <p class="description"><?php esc_html_e( 'When the timeout popup appears, the user is not logged out instantly. It allows the user the chance to continue, or a logout will occur within 10 seconds. Uncheck this feature to immediately logout the user after the chosen time of inactivity.', 'inactive-logout' ); ?></p>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="ina_disable_login_screen"><?php esc_html_e( 'Disable Login Popup', 'inactive-logout' ); ?></label></th>
+                <td>
+                    <input name="ina_disable_login_screen" type="checkbox" id="ina_disable_login_screen" <?php echo ! empty( $ina_disable_login_screen ) ? 'checked' : false; ?> value="1">
+                    <p class="description"><?php esc_html_e( 'When checked this will disable login popup and show only text that the user has been logged out i.e after session/user is timed out.', 'inactive-logout' ); ?></p>
                 </td>
             </tr>
             <tr>
@@ -145,8 +159,16 @@
                     </p>
                 </td>
             </tr>
+            <tr>
+                <th scope="row"><label for="ina_enable_debugger"><?php esc_html_e( 'Enable Debugger ?', 'inactive-logout' ); ?></label></th>
+                <td>
+                    <input name="ina_enable_debugger" type="checkbox" <?php echo ! empty( $ina_enable_debugger ) ? 'checked' : false; ?> id="ina_enable_debugger" value="1">
+                    <p class="description"><?php esc_html_e( 'Enable debugger window for debugging logout issue. Note: Debugger will not work properly for multi tabs. Countdown timer will be based on last active tab.', 'inactive-logout' ); ?></p>
+                </td>
+            </tr>
             </tbody>
         </table>
-        <p class="submit"><input type="submit" name="submit" id="submit" class="button button-primary" value="<?php esc_html_e( 'Save Changes', 'inactive-logout' ); ?>"></p>
+        <p class="submit"><input type="submit" name="submit" id="submit" class="button button-primary" value="<?php esc_html_e( 'Save Changes', 'inactive-logout' ); ?>"> <span class="description" style="font-style: italic; margin-left:10px; color:red;"><?php esc_html_e( 'Please refresh this page properly after saving in order to reflect changes in the settings.', 'inactive-logout' ); ?></span></p>
+
     </form>
 </div>
