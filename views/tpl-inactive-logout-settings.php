@@ -7,7 +7,7 @@
         <div class="ina-settings-header--top ina-logout-like-dismiss-wrapper">
         <span>
 		    <?php
-		    printf( esc_html__( 'You\'re using Inactive Logout Free. To unlock more features, consider %1$sUpgrading to Pro%2$s', 'inactive-logout' ), '<a href="https://inactive-logout.com/buy/" target="_blank">', '</a>' );
+		    printf( esc_html__( 'You\'re using Inactive Logout Free. To unlock more features, consider %1$sUpgrading to Pro%2$s', 'inactive-logout' ), '<a href="https://inactive-logout.com/pricing/" target="_blank">', '</a>' );
 		    ?>
             <a href="javascript:void(0);" id="ina-logout-like-dismiss"><span class="dashicons dashicons-no"></span></a>
         </span>
@@ -48,7 +48,7 @@ $multi_role_enabled = \Codemanas\InactiveLogout\Helpers::get_option( '__ina_enab
 	<?php do_action( 'ina_settings_page_tabs_before' ); ?>
     <a href="?page=inactive-logout&tab=ina-support" class="nav-tab-custom <?php echo ( ! empty( $active_tab ) && 'ina-support' === $active_tab ) ? esc_attr( 'nav-tab-active' ) : ''; ?>"><span class="dashicons dashicons-admin-comments"></span> <?php esc_html_e( 'Support', 'inactive-logout' ); ?></a>
 	<?php if ( ! \Codemanas\InactiveLogout\Helpers::is_pro_version_active() ) { ?>
-        <a href="http://inactive-logout.com/" target="_blank" class="nav-tab-custom"><span style="color:#ffa500;" class="dashicons dashicons-star-filled"></span> <?php esc_html_e( 'Go Pro', 'inactive-logout' ); ?></a>
+        <a href="https://inactive-logout.com/pricing" target="_blank" class="nav-tab-custom"><span style="color:#ffa500;" class="dashicons dashicons-star-filled"></span> <?php esc_html_e( 'Go Pro', 'inactive-logout' ); ?></a>
 	<?php } ?>
 	<?php do_action( 'ina_settings_page_tabs_after' ); ?>
 </div>

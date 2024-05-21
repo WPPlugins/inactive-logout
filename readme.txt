@@ -4,7 +4,7 @@ Tags: security, idle logout, logout, protection, inactive user
 Donate link: https://www.paypal.com/donate?hosted_button_id=2UCQKR868M9WE
 Requires at least: 5.8
 Tested up to: 6.5
-Stable tag: 3.3.1
+Stable tag: 3.3.2
 License: GPLv2 or later
 Requires PHP: 7.1
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -32,9 +32,7 @@ The plugin is very easy to configure and use. Once you install and activate the 
 * Redirect to a Different Page instead of Popup box. Create a page such as timeout page and add your content there by creating a blank template or style it as you wish according to your theme.
 * Multiple User Role Configurations for individual timeout and session logout redirects.
 * Logout to custom page or existing page.
-* WooCommerce Supported.
 * Clean UI
-* Simple to use
 * Multisite Support: Override all sites with one setting.
 
 **EXTEND OTHER FEATURES:**
@@ -43,6 +41,7 @@ Few of the key features to **[Inactive Logout Pro](https://inactive-logout.com/b
 
 * Fully functional multi-tab support.
 * Auto browser close logout after 2 minute of active session.
+* Track Visitors based on **(Login time, logout time, browser, online status, session duration, role, os, IP)**
 * Force Logout All Users
 * Logout Specific User(s)
 * Bulk Logout Users
@@ -96,6 +95,9 @@ Slim Stat Analytics: Users using "Slimstat Analytics" plugin version upto 4.6.2 
 4. Multi User Role Screen
 
 == Changelog ==
+
+= 3.3.2 - May 20th, 2024 =
+* Styling changes
 
 = 3.3.1 - May 16th, 2024 =
 * Added: Date format for counter bar based on WordPress date time setting.

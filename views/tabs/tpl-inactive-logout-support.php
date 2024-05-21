@@ -12,10 +12,11 @@ use Codemanas\InactiveLogout\Helpers;
 	<?php if ( ! Helpers::is_pro_version_active() ) { ?>
         <div class="ina-settings-admin-support-bg">
             <h3>Need more features ?</h3>
-            <p>Among many other features/enhancements, inactive logout pro comes with a few additional features if you feel like you need it. <span class="dashicons dashicons-external"></span> <a target="_blank" href="https://www.inactive-logout.com/">Check out the pro version here</a> to download.</p>
+            <p>Among many other features/enhancements, inactive logout pro comes with a additional features if you feel like you need it. <span class="dashicons dashicons-external"></span> <a target="_blank" href="https://www.inactive-logout.com/">Check out the pro version here</a></p>
             <ol>
                 <li>Auto browser close logout.</li>
                 <li>Multiple tab sync.</li>
+                <li>Track Visitors based on <strong>(Login time, logout time, browser, online status, session duration, role, os, IP)</strong></li>
                 <li>More options to role based settings.</li>
                 <li>Override multiple login priority.</li>
                 <li>Login Redirections - Redirect on login.</li>
@@ -27,8 +28,9 @@ use Codemanas\InactiveLogout\Helpers;
                 <li>Disable inactive logout for specified pages according to your need.</li>
                 <li>Track User Session and Logout individually.</li>
                 <li>Logout popups for manually revoked user sessions.</li>
+                <li>Logout modal popup customizations.</li>
+                <li>Disable native wordpress login popup after logout.</li>
             </ol>
-            And more..
         </div>
 
         <div class="ina-settings-admin-support-bg">
