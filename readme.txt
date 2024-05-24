@@ -4,7 +4,7 @@ Tags: security, idle logout, logout, protection, inactive user
 Donate link: https://www.paypal.com/donate?hosted_button_id=2UCQKR868M9WE
 Requires at least: 5.8
 Tested up to: 6.5
-Stable tag: 3.3.2
+Stable tag: 3.3.3
 License: GPLv2 or later
 Requires PHP: 7.1
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -28,7 +28,7 @@ The plugin is very easy to configure and use. Once you install and activate the 
 * Add only **Wake Up!** message where user will not logout but instead a wakeup message will be shown upon inactive.
 * Custom Popup Message.
 * Show idle message for non authenticated users or redirect them.
-* Choose to use concurrent logout functionality derived from [prevent concurrent logins](https://wordpress.org/plugins/prevent-concurrent-logins/ "Prevent Concurrent Logins") by Frankie Jarrett. Thumbs up here too !
+* Concurrent user logouts.
 * Redirect to a Different Page instead of Popup box. Create a page such as timeout page and add your content there by creating a blank template or style it as you wish according to your theme.
 * Multiple User Role Configurations for individual timeout and session logout redirects.
 * Logout to custom page or existing page.
@@ -37,14 +37,15 @@ The plugin is very easy to configure and use. Once you install and activate the 
 
 **EXTEND OTHER FEATURES:**
 
-Few of the key features to **[Inactive Logout Pro](https://inactive-logout.com/buy/ "Inactive Logout Pro")**:
+Few of the key features to **[Inactive Logout Pro](https://inactive-logout.com/pricing/ "Inactive Logout Pro")**:
 
 * Fully functional multi-tab support.
-* Auto browser close logout after 2 minute of active session.
+* Auto browser close logout after defined duration.
 * Track Visitors based on **(Login time, logout time, browser, online status, session duration, role, os, IP)**
 * Force Logout All Users
 * Logout Specific User(s)
 * Bulk Logout Users
+* Concurrent Login Limits.
 * Last Login Activity
 * Override Multiple Login priority
 * User Lock whenever certain limit login has been reached.
@@ -52,6 +53,8 @@ Few of the key features to **[Inactive Logout Pro](https://inactive-logout.com/b
 * Logout redirects.
 * Login redirects.
 * Disable inactive logout for specified pages according to your need. Check this **[Documentation](https://gist.github.com/techies23/6d2852eedd6ae56c486056e021e4ee48 "documentation")** for additional post type support.
+* Disable native wordpress login popup after logout
+* Modal Customizer
 
 **See the [Inactive Logout](https://inactive-logout.com/ "Inactive Logout") homepage for further information.
 
@@ -95,6 +98,9 @@ Slim Stat Analytics: Users using "Slimstat Analytics" plugin version upto 4.6.2 
 4. Multi User Role Screen
 
 == Changelog ==
+
+= 3.3.3 - May 23rd, 2024 =
+* Minor changes.
 
 = 3.3.2 - May 20th, 2024 =
 * Styling changes

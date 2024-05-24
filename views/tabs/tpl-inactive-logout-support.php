@@ -14,9 +14,9 @@ use Codemanas\InactiveLogout\Helpers;
             <h3>Need more features ?</h3>
             <p>Among many other features/enhancements, inactive logout pro comes with a additional features if you feel like you need it. <span class="dashicons dashicons-external"></span> <a target="_blank" href="https://www.inactive-logout.com/">Check out the pro version here</a></p>
             <ol>
-                <li>Auto browser close logout.</li>
+                <li><a href="https://www.inactive-logout.com/blog/automatically-end-sessions-users-on-browser-tab-close-with-inactive-logout" target="_blank">Auto browser close logout.</a></li>
                 <li>Multiple tab sync.</li>
-                <li>Track Visitors based on <strong>(Login time, logout time, browser, online status, session duration, role, os, IP)</strong></li>
+                <li><a href="https://www.inactive-logout.com/blog/how-to-track-user-login-logout-history-using-inactive-logout-pro" target="_blank">Track Visitors</a> based on <strong>(Login time, logout time, browser, online status, session duration, role, os, IP)</strong></li>
                 <li>More options to role based settings.</li>
                 <li>Override multiple login priority.</li>
                 <li>Login Redirections - Redirect on login.</li>

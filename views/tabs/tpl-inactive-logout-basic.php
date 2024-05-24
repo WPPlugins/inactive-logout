@@ -47,7 +47,7 @@ if ( 'custom-page-redirect' === $ina_redirect_page_link ) {
                             <input class="regular-text ina-idle-timeout-input" name="idle_timeout" min="1" max="1440" type="number" id="idle_timeout" value="<?php echo ! empty( $time ) ? esc_attr( $time / 60 ) : 15; ?>">
                             <i><?php esc_html_e( 'Minute(s)', 'inactive-logout' ); ?></i>
                             <p class="description"><?php esc_html_e( 'Note: When multi-role is activated, the modal will be displayed based on the idle timeout selected for each individual user role.', 'inactive-logout' ); ?></p>
-                            <p class="description"><?php esc_html_e( 'Limited to 24 hours i.e 1440 minutes.', 'inactive-logout' ); ?></p>
+                            <p class="description"><?php esc_html_e( 'Limited to 24 hours i.e 1440 minutes.', 'inactive-logout' ); ?> If these timeouts are not working for you then, <a target="_blank" href="https://inactive-logout.com/blog/some-things-to-consider-when-using-inactive-logout/">read this post.</a></p>
                         </td>
                     </tr>
                     <tr class="ina-hide-section" <?php echo ! empty( $ina_warn_message_enabled ) ? 'style="display:none;"' : 'style="display:table-row;"'; ?>>
