@@ -3,8 +3,8 @@ Contributors: j__3rk
 Tags: security, idle logout, logout, protection, inactive user
 Donate link: https://www.paypal.com/donate?hosted_button_id=2UCQKR868M9WE
 Requires at least: 5.8
-Tested up to: 6.5
-Stable tag: 3.3.3
+Tested up to: 6.6
+Stable tag: 3.3.4
 License: GPLv2 or later
 Requires PHP: 7.1
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -98,6 +98,11 @@ Slim Stat Analytics: Users using "Slimstat Analytics" plugin version upto 4.6.2 
 4. Multi User Role Screen
 
 == Changelog ==
+
+= 3.3.4 - June 27th, 2024 =
+* Added: Bottom counter bar text customizable.
+* Added: Throttle detection for inactive tabs.
+* Minor changes.
 
 = 3.3.3 - May 23rd, 2024 =
 * Minor changes.

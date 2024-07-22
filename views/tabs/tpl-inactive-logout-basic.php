@@ -47,7 +47,7 @@ if ( 'custom-page-redirect' === $ina_redirect_page_link ) {
                             <input class="regular-text ina-idle-timeout-input" name="idle_timeout" min="1" max="1440" type="number" id="idle_timeout" value="<?php echo ! empty( $time ) ? esc_attr( $time / 60 ) : 15; ?>">
                             <i><?php esc_html_e( 'Minute(s)', 'inactive-logout' ); ?></i>
                             <p class="description"><?php esc_html_e( 'Note: When multi-role is activated, the modal will be displayed based on the idle timeout selected for each individual user role.', 'inactive-logout' ); ?></p>
-                            <p class="description"><?php esc_html_e( 'Limited to 24 hours i.e 1440 minutes.', 'inactive-logout' ); ?> If these timeouts are not working for you then, <a target="_blank" href="https://inactive-logout.com/blog/some-things-to-consider-when-using-inactive-logout/">read this post.</a></p>
+                            <p class="description"><?php esc_html_e( 'Limited to 24 hours i.e 1440 minutes.', 'inactive-logout' ); ?> If these timeouts are not working for you then, <a target="_blank" href="https://inactive-logout.com/blog/how-to-troubleshoot-idle-timeout-problems">read this post.</a></p>
                         </td>
                     </tr>
                     <tr class="ina-hide-section" <?php echo ! empty( $ina_warn_message_enabled ) ? 'style="display:none;"' : 'style="display:table-row;"'; ?>>
@@ -247,6 +247,20 @@ if ( 'custom-page-redirect' === $ina_redirect_page_link ) {
                         <td>
                             <input class="regular-text" name="popup_modal_wakeup_continue_btn" type="text" id="popup_modal_wakeup_continue_btn" value="<?php echo ! empty( $ina_popup_modal ) && ! empty( $ina_popup_modal['wakeup_cta'] ) ? esc_html( $ina_popup_modal['wakeup_cta'] ) : 'Ok'; ?>">
                             <span><a href="https://tinyurl.com/2zw4edys" target="_blank"><i><?php _e( "Example", "inactive-logout" ); ?></i></a></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="bottom_countdown_logout_text"><?php esc_html_e( 'Bottom Bar Countdown Text', 'inactive-logout' ); ?></label></th>
+                        <td>
+                            <input class="regular-text" name="bottom_countdown_logout_text" type="text" id="bottom_countdown_logout_text" value="<?php echo ! empty( $ina_popup_modal ) && ! empty( $ina_popup_modal['bottom_countdown_logout_text'] ) ? esc_html( $ina_popup_modal['bottom_countdown_logout_text'] ) : 'You will be logged out in'; ?>">
+                            <span><a href="https://tinyurl.com/2o25stu2" target="_blank"><i><?php _e( "Example", "inactive-logout" ); ?></i></a></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="bottom_countdown_last_active_text"><?php esc_html_e( 'Bottom Bar Last Active Text', 'inactive-logout' ); ?></label></th>
+                        <td>
+                            <input class="regular-text" name="bottom_countdown_last_active_text" type="text" id="bottom_countdown_last_active_text" value="<?php echo ! empty( $ina_popup_modal ) && ! empty( $ina_popup_modal['bottom_countdown_last_active_text'] ) ? esc_html( $ina_popup_modal['bottom_countdown_last_active_text'] ) : 'You were last active on'; ?>">
+                            <span><a href="https://tinyurl.com/2o25stu2" target="_blank"><i><?php _e( "Example", "inactive-logout" ); ?></i></a></span>
                         </td>
                     </tr>
                     </tbody>

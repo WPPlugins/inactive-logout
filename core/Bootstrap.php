@@ -213,8 +213,8 @@ class Bootstrap {
 					$date_format                                       = get_option( 'date_format' );
 					$time_format                                       = get_option( 'time_format' );
 					$data['settings']['debug_js']                      = true;
-					$data['settings']['debug_msg']['logout']           = __( 'You will be logged out in', 'inactive-logout' );
-					$data['settings']['debug_msg']['last_active']      = __( 'You were last active on', 'inactive-logout' );
+					$data['settings']['debug_msg']['logout']           = ! empty( $ina_popup_modal['bottom_countdown_logout_text'] ) ? $ina_popup_modal['bottom_countdown_logout_text'] : __( 'You will be logged out in', 'inactive-logout' );
+					$data['settings']['debug_msg']['last_active']      = ! empty( $ina_popup_modal['bottom_countdown_last_active_text'] ) ? $ina_popup_modal['bottom_countdown_last_active_text'] : __( 'You were last active on', 'inactive-logout' );
 					$data['settings']['debug_msg']['active']           = __( 'Tracking activity!', 'inactive-logout' );
 					$data['settings']['debug_msg']['date_time_format'] = $date_format . ' ' . $time_format;
 				}

@@ -125,11 +125,13 @@ class AdminFunctions {
 
 		//localization settings
 		$ina_popup_localizations = [
-			'text_close'             => filter_input( INPUT_POST, 'popup_modal_text_close' ),
-			'text_ok'                => filter_input( INPUT_POST, 'popup_modal_text_ok' ),
-			'continue_browsing_text' => filter_input( INPUT_POST, 'popup_modal_text_continue_browsing' ),
-			'popup_heading_text'     => filter_input( INPUT_POST, 'popup_modal_text_popup_heading' ),
-			'wakeup_cta'             => filter_input( INPUT_POST, 'popup_modal_wakeup_continue_btn' ),
+			'text_close'                        => filter_input( INPUT_POST, 'popup_modal_text_close' ),
+			'text_ok'                           => filter_input( INPUT_POST, 'popup_modal_text_ok' ),
+			'continue_browsing_text'            => filter_input( INPUT_POST, 'popup_modal_text_continue_browsing' ),
+			'popup_heading_text'                => filter_input( INPUT_POST, 'popup_modal_text_popup_heading' ),
+			'wakeup_cta'                        => filter_input( INPUT_POST, 'popup_modal_wakeup_continue_btn' ),
+			'bottom_countdown_logout_text'      => filter_input( INPUT_POST, 'bottom_countdown_logout_text' ),
+			'bottom_countdown_last_active_text' => filter_input( INPUT_POST, 'bottom_countdown_last_active_text' ),
 		];
 		Helpers::update_option( '__ina_logout_popup_localizations', $ina_popup_localizations );
 
