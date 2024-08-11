@@ -4,7 +4,10 @@
  *
  * @package inactive-logout
  */
-
+$ina_multiuser_timeout_enabled = \Codemanas\InactiveLogout\Helpers::get_option( '__ina_enable_timeout_multiusers' );
+if ( $ina_multiuser_timeout_enabled ) {
+	$ina_multiuser_settings = \Codemanas\InactiveLogout\Helpers::get_option( '__ina_multiusers_settings' );
+}
 ?>
 <div class="ina-settings-admin-wrap">
 	<?php $result_roles = \Codemanas\InactiveLogout\Helpers::getAllRoles(); ?>
@@ -136,9 +139,9 @@
     </form>
 </div>
 <script>
-  jQuery(function ($) {
-    $('.ina-hacking-multi-select').select2({
-      width: '100%',
+    jQuery(function ($) {
+        $('.ina-hacking-multi-select').select2({
+            width: '100%',
+        })
     })
-  })
 </script>

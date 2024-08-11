@@ -104,7 +104,7 @@ if ( 'custom-page-redirect' === $ina_redirect_page_link ) {
                             <p class="description"><?php esc_html_e( 'This will show the warning message in a pop-up, but the user will not be logged out.', 'inactive-logout' ); ?></p>
                         </td>
                     </tr>
-                    <tr id="show_on_warn_message_enabled" <?php echo ! empty( $ina_warn_message_enabled ) && (int) $ina_warn_message_enabled === 1 ? 'style="display:table-row;"' : 'style="display:none;"'; ?>>
+                    <tr class="show_on_warn_message_enabled" <?php echo ! empty( $ina_warn_message_enabled ) && (int) $ina_warn_message_enabled === 1 ? 'style="display:table-row;"' : 'style="display:none;"'; ?>>
                         <th scope="row"><label for="ina_popup_behaviour"><?php esc_html_e( 'Show Popup Behaviour', 'inactive-logout' ); ?></label></th>
                         <td>
                             <select name="ina_popup_behaviour">
@@ -114,7 +114,7 @@ if ( 'custom-page-redirect' === $ina_redirect_page_link ) {
                             <p class="description"><?php esc_html_e( 'You can choose to show this popup for all users or only authenticated users. You can mix this with a bit of redirection from redirection settings.', 'inactive-logout' ); ?></p>
                         </td>
                     </tr>
-                    <tr id="show_on_warn_message_enabled" <?php echo ! empty( $ina_warn_message_enabled ) && (int) $ina_warn_message_enabled === 1 ? 'style="display:table-row;"' : 'style="display:none;"'; ?>>
+                    <tr class="show_on_warn_message_enabled" <?php echo ! empty( $ina_warn_message_enabled ) && (int) $ina_warn_message_enabled === 1 ? 'style="display:table-row;"' : 'style="display:none;"'; ?>>
                         <th scope="row"><label for="ina_show_warn_message"><?php esc_html_e( 'Warning Message Content', 'inactive-logout' ); ?></label></th>
                         <td>
 							<?php

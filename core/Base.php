@@ -2,11 +2,15 @@
 
 namespace Codemanas\InactiveLogout;
 
+use Codemanas\InactiveLogout\Controllers\AdminController;
+use Codemanas\InactiveLogout\Controllers\AjaxController;
+
 /**
  * Class Bootstrap
+ *
  * @package Codemanas\InactiveLogout
  */
-class Bootstrap {
+class Base {
 
 	private $settings;
 
@@ -108,15 +112,16 @@ class Bootstrap {
 			Modal::instance();
 		}
 
-		AdminFunctions::instance();
-		Ajax::instance();
+		AjaxController::getInstance();
+		Users::getInstance();
+		AdminController::getInstance();
 
 		if ( ( ! empty( $this->settings->advanced ) && ! empty( $this->settings->advanced['disabled_concurrent_login'] ) ) || ! empty( $this->settings->concurrent_enabled ) ) {
-			ConcurrentLogin::get_instance();
+			ConcurrentLogin::getInstance();
 		}
 
 		if ( ( ! empty( $this->settings->advanced ) && ! empty( $this->settings->advanced['redirect_page'] ) ) || ! empty( $this->settings->enabled_redirect ) ) {
-			LogoutHandler::instance();
+			LogoutHandler::getInstance();
 		}
 	}
 
@@ -344,4 +349,4 @@ class Bootstrap {
 	}
 }
 
-Bootstrap::instance();
+Base::instance();

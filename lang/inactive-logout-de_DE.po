@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Inactive Logout\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-01-06 07:44+0000\n"
-"PO-Revision-Date: 2024-05-16 06:18+0000\n"
+"PO-Revision-Date: 2024-08-11 14:18+0000\n"
 "Last-Translator: Deepen <dpen.connectify@gmail.com>\n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -27,7 +27,7 @@ msgstr ""
 msgid "After Logout Button Text"
 msgstr ""
 
-#: views/tabs/tpl-inactive-logout-advanced.php:134
+#: views/tabs/tpl-inactive-logout-advanced.php:137
 #| msgid ""
 #| "Are you sure you want to erase all advanced settings. This cannot be "
 #| "undone !"
@@ -41,6 +41,14 @@ msgstr ""
 msgid ""
 "Automatically logout idle user sessions, even if they are on the front end! "
 "Fully configurable & easy to use."
+msgstr ""
+
+#: views/tabs/tpl-inactive-logout-basic.php:253
+msgid "Bottom Bar Countdown Text"
+msgstr ""
+
+#: views/tabs/tpl-inactive-logout-basic.php:260
+msgid "Bottom Bar Last Active Text"
 msgstr ""
 
 #: views/tabs/tpl-inactive-logout-basic.php:97
@@ -60,13 +68,13 @@ msgstr ""
 msgid "Check this to hide this button"
 msgstr ""
 
-#: views/tabs/tpl-inactive-logout-advanced.php:70
+#: views/tabs/tpl-inactive-logout-advanced.php:73
 msgid ""
 "Checking below will disable inactive logout functionality for selected user "
 "role."
 msgstr ""
 
-#: views/tabs/tpl-inactive-logout-advanced.php:76
+#: views/tabs/tpl-inactive-logout-advanced.php:79
 msgid ""
 "Checking below will prevent the selected user role from logging in at "
 "multiple locations."
@@ -76,7 +84,7 @@ msgstr ""
 msgid "Close Modal Button Text"
 msgstr ""
 
-#: core/Bootstrap.php:192
+#: core/Base.php:197
 msgid "Close without Reloading"
 msgstr ""
 
@@ -84,7 +92,7 @@ msgstr ""
 msgid "Concurrent Login Settings"
 msgstr ""
 
-#: core/Bootstrap.php:194
+#: core/Base.php:199
 msgid "Continue Browsing"
 msgstr ""
 
@@ -98,7 +106,7 @@ msgid ""
 "to 0, the countdown will be set to 10 seconds."
 msgstr ""
 
-#: views/tabs/tpl-inactive-logout-advanced.php:68
+#: views/tabs/tpl-inactive-logout-advanced.php:71
 msgid "Disable"
 msgstr ""
 
@@ -110,7 +118,7 @@ msgstr "Unverzüglich Abmelden (ohne Benachrichtigung)"
 msgid "Enable Countdown?"
 msgstr ""
 
-#: views/tabs/tpl-inactive-logout-advanced.php:28
+#: views/tabs/tpl-inactive-logout-advanced.php:31
 msgid "Enable Multi-User Feature"
 msgstr "Benutzerrollen aktivieren"
 
@@ -123,6 +131,8 @@ msgstr ""
 #: views/tabs/tpl-inactive-logout-basic.php:235
 #: views/tabs/tpl-inactive-logout-basic.php:242
 #: views/tabs/tpl-inactive-logout-basic.php:249
+#: views/tabs/tpl-inactive-logout-basic.php:256
+#: views/tabs/tpl-inactive-logout-basic.php:263
 msgid "Example"
 msgstr ""
 
@@ -134,7 +144,7 @@ msgstr ""
 msgid "General Settings"
 msgstr ""
 
-#: core/AdminFunctions.php:170
+#: core/Controllers/Admin/StoreController.php:60
 msgid "General Settings saved."
 msgstr ""
 
@@ -146,7 +156,7 @@ msgstr ""
 msgid "Header Text"
 msgstr ""
 
-#: core/Bootstrap.php:66
+#: core/Base.php:70
 msgid "Heads up, Please backup before upgrade!"
 msgstr ""
 
@@ -159,13 +169,11 @@ msgid "Idle Timeout"
 msgstr "Leerlaufzeit-Überschreitung"
 
 #. Name of the plugin
-#: core/Bootstrap.php:23 core/AdminFunctions.php:41 core/AdminFunctions.php:47
-#: core/AdminFunctions.php:58
+#: core/Base.php:27 core/Backend/Menu.php:26
 msgid "Inactive Logout"
 msgstr "Abmeldung inaktiver Benutzer"
 
-#: core/AdminFunctions.php:41 core/AdminFunctions.php:47
-#: core/AdminFunctions.php:58
+#: core/Backend/Menu.php:25
 msgid "Inactive User Logout Settings"
 msgstr "„Abmeldung inaktiver Benutzer“-Einstellungen"
 
@@ -179,11 +187,11 @@ msgstr ""
 msgid "Limited to 24 hours i.e 1440 minutes."
 msgstr ""
 
-#: core/Bootstrap.php:193
+#: core/Base.php:198
 msgid "Logging in. Please wait"
 msgstr ""
 
-#: views/tabs/tpl-inactive-logout-advanced.php:62
+#: views/tabs/tpl-inactive-logout-advanced.php:65
 msgid "Logout Redirect"
 msgstr ""
 
@@ -203,11 +211,11 @@ msgstr "Minute(n)"
 msgid "Modal (Pop-Up) Settings"
 msgstr ""
 
-#: views/tabs/tpl-inactive-logout-advanced.php:17
+#: views/tabs/tpl-inactive-logout-advanced.php:20
 msgid "Multi-Role Timeout"
 msgstr "Benutzerrollenspezifische Leerlaufzeit"
 
-#: views/tabs/tpl-inactive-logout-advanced.php:74
+#: views/tabs/tpl-inactive-logout-advanced.php:77
 msgid "Multiple Logins"
 msgstr ""
 
@@ -219,13 +227,17 @@ msgstr ""
 msgid "No Posts Found."
 msgstr "Keine Einträge gefunden."
 
+#: core/Controllers/AdminController.php:36
+msgid "Not allowed"
+msgstr ""
+
 #: views/tabs/tpl-inactive-logout-basic.php:49
 msgid ""
 "Note: When multi-role is activated, the modal will be displayed based on the "
 "idle timeout selected for each individual user role."
 msgstr ""
 
-#: core/Bootstrap.php:191 core/Bootstrap.php:195
+#: core/Base.php:196 core/Base.php:200
 msgid "Ok"
 msgstr ""
 
@@ -233,7 +245,7 @@ msgstr ""
 msgid "Override for all sites"
 msgstr ""
 
-#: core/Bootstrap.php:21
+#: core/Base.php:25
 #, php-format
 msgid ""
 "PHP version %1$s or greater is required for %2$s. Please update your PHP "
@@ -258,11 +270,11 @@ msgstr "Umleitungsseite wählen"
 msgid "Redirection Settings"
 msgstr ""
 
-#: core/Ajax.php:81
+#: core/Controllers/Admin/StoreController.php:131
 msgid "Reset advanced settings successful."
 msgstr ""
 
-#: views/tabs/tpl-inactive-logout-advanced.php:134
+#: views/tabs/tpl-inactive-logout-advanced.php:137
 msgid "Reset Role Based Settings"
 msgstr ""
 
@@ -270,20 +282,20 @@ msgstr ""
 msgid "Role Based Settings"
 msgstr ""
 
-#: core/Ajax.php:77
+#: core/Controllers/Admin/StoreController.php:127
 msgid "Role based settings reset."
 msgstr ""
 
-#: core/AdminFunctions.php:228
+#: core/Controllers/Admin/StoreController.php:107
 msgid "Role based settings saved."
 msgstr ""
 
-#: views/tabs/tpl-inactive-logout-advanced.php:132
-#: views/tabs/tpl-inactive-logout-basic.php:258
+#: views/tabs/tpl-inactive-logout-advanced.php:135
+#: views/tabs/tpl-inactive-logout-basic.php:272
 msgid "Save Changes"
 msgstr "Änderungen speichern"
 
-#: views/tabs/tpl-inactive-logout-basic.php:258
+#: views/tabs/tpl-inactive-logout-basic.php:272
 msgid "Saving.. Please wait"
 msgstr ""
 
@@ -301,21 +313,21 @@ msgstr ""
 msgid "Session Logout Message"
 msgstr ""
 
-#: core/Bootstrap.php:196
+#: core/Base.php:201
 msgid "Session Timeout"
 msgstr "Session-Timeout"
 
-#: views/tabs/tpl-inactive-logout-advanced.php:64
+#: views/tabs/tpl-inactive-logout-advanced.php:67
 msgid ""
 "Set different redirect page url for each user roles. This is affected when a "
 "user is logged out."
 msgstr ""
 
-#: views/tabs/tpl-inactive-logout-advanced.php:58
+#: views/tabs/tpl-inactive-logout-advanced.php:61
 msgid "Set different timeout duration for each user roles. Defined in minutes."
 msgstr ""
 
-#: core/Bootstrap.php:251 views/tpl-inactive-logout-settings.php:21
+#: core/Base.php:256 views/tpl-inactive-logout-settings.php:21
 msgid "Settings"
 msgstr ""
 
@@ -331,14 +343,14 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: core/Bootstrap.php:70
+#: core/Base.php:74
 msgid ""
 "The latest update includes some substantial changes across different areas "
 "of the plugin. We highly recommend you backup your site before upgrading, "
 "and make sure you first update in a staging environment"
 msgstr ""
 
-#: views/tabs/tpl-inactive-logout-advanced.php:43
+#: views/tabs/tpl-inactive-logout-advanced.php:46
 msgid ""
 "This will allow you to define different timeout constraint according to "
 "different selected user roles."
@@ -346,7 +358,7 @@ msgstr ""
 "Wählen Sie die Benutzerrollen, für die Sie benutzerdefinierte Leerlaufzeiten "
 "konfigurieren möchten."
 
-#: views/tabs/tpl-inactive-logout-advanced.php:23
+#: views/tabs/tpl-inactive-logout-advanced.php:26
 msgid "This will enable multi-user role timeout functionality."
 msgstr ""
 "Hiermit aktivieren Sie die die Funktion „Benutzerrollenspezifische "
@@ -368,7 +380,7 @@ msgid ""
 "logged out."
 msgstr ""
 
-#: views/tabs/tpl-inactive-logout-advanced.php:56
+#: views/tabs/tpl-inactive-logout-advanced.php:59
 msgid "Timeout"
 msgstr ""
 
@@ -376,7 +388,7 @@ msgstr ""
 msgid "Timeout Countdown Period"
 msgstr ""
 
-#: core/Bootstrap.php:218
+#: core/Base.php:223
 msgid "Tracking activity!"
 msgstr ""
 
@@ -392,11 +404,11 @@ msgstr ""
 "Diese Nachricht wird bei Inaktivität angezeigt. Verwenden Sie {wakup_timout},"
 " um die Dauer in Minuten anzuzeigen."
 
-#: views/tabs/tpl-inactive-logout-advanced.php:54
+#: views/tabs/tpl-inactive-logout-advanced.php:57
 msgid "User Role"
 msgstr "Benutzerrolle"
 
-#: views/tabs/tpl-inactive-logout-advanced.php:98
+#: views/tabs/tpl-inactive-logout-advanced.php:101
 msgid "Valid URL is required for this field."
 msgstr ""
 
@@ -421,15 +433,15 @@ msgid ""
 "You can mix this with a bit of redirection from redirection settings."
 msgstr ""
 
-#: core/Bootstrap.php:198
+#: core/Base.php:203
 msgid "You have been logged out because of inactivity."
 msgstr "Sie wurden aufgrund von Inaktivität abgemeldet."
 
-#: core/Bootstrap.php:217
+#: core/Base.php:222
 msgid "You were last active on"
 msgstr ""
 
-#: core/Bootstrap.php:216
+#: core/Base.php:221
 msgid "You will be logged out in"
 msgstr ""
 

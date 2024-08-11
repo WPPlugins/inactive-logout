@@ -51,7 +51,7 @@ class LogoutHandler {
 
 	private static $_instance = null;
 
-	public static function instance() {
+	public static function getInstance() {
 		if ( is_null( self::$_instance ) ) {
 			self::$_instance = new self();
 		}

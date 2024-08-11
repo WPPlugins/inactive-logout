@@ -145,7 +145,7 @@ class ConcurrentLogin {
 	 *
 	 * @since 1.0.0
 	 */
-	public static function get_instance() {
+	public static function getInstance() {
 		if ( is_null( self::$_instance ) ) {
 			self::$_instance = new self();
 		}

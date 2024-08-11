@@ -220,6 +220,10 @@ class Helpers {
 		return get_option( $key );
 	}
 
+	public static function isMultisite(): bool {
+		return is_multisite() && get_current_blog_id() == get_main_network_id();
+	}
+
 	/**
 	 * Update option
 	 *
@@ -227,10 +231,10 @@ class Helpers {
 	 * @param $value
 	 */
 	public static function update_option( $key, $value ) {
-		if ( is_network_admin() && is_multisite() || ( get_current_blog_id() == get_main_network_id() ) ) {
+		if ( self::isMultisite() ) {
 			update_site_option( $key, $value );
 		} else {
-			update_option( $key, $value );
+			update_option( $key, $value, true );
 		}
 	}
 
