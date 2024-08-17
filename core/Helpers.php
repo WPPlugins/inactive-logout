@@ -230,11 +230,11 @@ class Helpers {
 	 * @param $key
 	 * @param $value
 	 */
-	public static function update_option( $key, $value ) {
+	public static function update_option( $key, $value, $autoload = true ) {
 		if ( self::isMultisite() ) {
 			update_site_option( $key, $value );
 		} else {
-			update_option( $key, $value, true );
+			update_option( $key, $value, $autoload );
 		}
 	}
 
@@ -274,7 +274,7 @@ class Helpers {
 	public static function getMessage() {
 		$session_message = Helpers::get_option( '__ina_saved_options' );
 		if ( $session_message ) {
-			Helpers::update_option( '__ina_saved_options', '' );
+			Helpers::update_option( '__ina_saved_options', '', false );
 
 			return $session_message;
 		}

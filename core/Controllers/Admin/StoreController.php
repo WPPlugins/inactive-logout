@@ -57,7 +57,7 @@ class StoreController {
 
 		do_action( 'ina_after_update_basic_settings' );
 
-		Helpers::update_option( '__ina_saved_options', __( 'General Settings saved.', 'inactive-logout' ) );
+		Helpers::update_option( '__ina_saved_options', __( 'General Settings saved.', 'inactive-logout' ), false );
 
 		wp_send_json_success();
 	}
@@ -124,7 +124,7 @@ class StoreController {
 			delete_site_option( '__ina_multiusers_settings' );
 		}
 
-		Helpers::update_option( '__ina_saved_options', __( 'Role based settings reset.', 'inactive-logout' ) );
+		Helpers::update_option( '__ina_saved_options', __( 'Role based settings reset.', 'inactive-logout' ), false );
 
 		wp_send_json( array(
 			'code' => 1,
