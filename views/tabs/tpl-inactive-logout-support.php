@@ -6,6 +6,7 @@
  */
 
 use Codemanas\InactiveLogout\Helpers;
+
 ?>
 
 <div class="ina-settings-admin-wrap ina-settings-admin-support">
@@ -24,13 +25,15 @@ use Codemanas\InactiveLogout\Helpers;
                 <li>Login/Logout time - Last login and logout time.</li>
                 <li>Last Active Timestamp - When was user last active.</li>
                 <li>Online Status - Is user currently active or inactive.</li>
-                <li>Force logout by admin on any users.</li>
+                <li><a href="https://www.inactive-logout.com/blog/how-to-force-logout-any-users-in-wordpress" target="_blank">Force logout by admin on any users.</a></li>
                 <li>Disable inactive logout for specified pages according to your need.</li>
-                <li>Track User Session and Logout individually.</li>
-                <li>Logout popups for manually revoked user sessions.</li>
+                <li><a href="https://www.inactive-logout.com/blog/how-to-track-user-login-logout-history-using-inactive-logout-pro" target="_blank">Track User Session and Logout individually.</a></li>
+                <li><a href="https://www.inactive-logout.com/blog/how-to-force-logout-any-users-in-wordpress" target="_blank">Logout popups for manually revoked user sessions.</a></li>
                 <li>Logout modal popup customizations.</li>
                 <li>Disable native wordpress login popup after logout.</li>
+                <li>Compatibility with OpenID Connect Generic Client WordPress plugin (Kinde supported).</li>
             </ol>
+            and more..
         </div>
 
         <div class="ina-settings-admin-support-bg">
