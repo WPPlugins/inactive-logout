@@ -2,6 +2,8 @@
 
 namespace Codemanas\InactiveLogout;
 
+use Codemanas\InactiveLogoutAddon\Backend\TrackLoginHistory;
+
 /**
  * Core Functions for Concurrent Logins
  *
@@ -59,8 +61,8 @@ class ConcurrentLogin {
 		/**
 		 * Filter to allow certain users to have concurrent sessions when necessary
 		 *
-		 * @param bool $prevent
-		 * @param int $user_id ID of the current user
+		 * @param  bool  $prevent
+		 * @param  int  $user_id  ID of the current user
 		 *
 		 * @return bool
 		 */
@@ -80,8 +82,12 @@ class ConcurrentLogin {
 		$session = $this->get_current_session();
 		if ( $session['login'] === $newest ) {
 			wp_destroy_other_sessions();
+
+			do_action( 'ina_otherSessionsLoggedOut', $user_id );
 		} else {
 			wp_destroy_current_session();
+
+			do_action( 'ina_currentSessionsLoggedOut', $user_id );
 		}
 	}
 
