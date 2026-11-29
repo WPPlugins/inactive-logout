@@ -4,17 +4,17 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit7f8baa1d68670426e71692b27ea83e17
+class ComposerStaticInit0d12dbeff2b28f81576348863b73d68d
 {
     public static $prefixLengthsPsr4 = array (
-        'C' => 
+        'C' =>
         array (
             'Codemanas\\InactiveLogout\\' => 25,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Codemanas\\InactiveLogout\\' => 
+        'Codemanas\\InactiveLogout\\' =>
         array (
             0 => __DIR__ . '/../..' . '/core',
         ),
@@ -23,28 +23,42 @@ class ComposerStaticInit7f8baa1d68670426e71692b27ea83e17
     public static $classMap = array (
         'Codemanas\\InactiveLogout\\Backend\\Common' => __DIR__ . '/../..' . '/core/Backend/Common.php',
         'Codemanas\\InactiveLogout\\Backend\\Menu' => __DIR__ . '/../..' . '/core/Backend/Menu.php',
+        'Codemanas\\InactiveLogout\\Backend\\UsersTable' => __DIR__ . '/../..' . '/core/Backend/UsersTable.php',
         'Codemanas\\InactiveLogout\\Base' => __DIR__ . '/../..' . '/core/Base.php',
         'Codemanas\\InactiveLogout\\Compatibility' => __DIR__ . '/../..' . '/core/Compatibility.php',
         'Codemanas\\InactiveLogout\\ConcurrentLogin' => __DIR__ . '/../..' . '/core/ConcurrentLogin.php',
         'Codemanas\\InactiveLogout\\Controllers\\AdminController' => __DIR__ . '/../..' . '/core/Controllers/AdminController.php',
         'Codemanas\\InactiveLogout\\Controllers\\Admin\\StoreController' => __DIR__ . '/../..' . '/core/Controllers/Admin/StoreController.php',
         'Codemanas\\InactiveLogout\\Controllers\\Admin\\TabController' => __DIR__ . '/../..' . '/core/Controllers/Admin/TabController.php',
+        'Codemanas\\InactiveLogout\\Controllers\\Admin\\TabRegistry' => __DIR__ . '/../..' . '/core/Controllers/Admin/TabRegistry.php',
         'Codemanas\\InactiveLogout\\Controllers\\AjaxController' => __DIR__ . '/../..' . '/core/Controllers/AjaxController.php',
         'Codemanas\\InactiveLogout\\Helpers' => __DIR__ . '/../..' . '/core/Helpers.php',
+        'Codemanas\\InactiveLogout\\Helpers\\ActivityHelper' => __DIR__ . '/../..' . '/core/Helpers/ActivityHelper.php',
+        'Codemanas\\InactiveLogout\\Helpers\\CompatibilityHelper' => __DIR__ . '/../..' . '/core/Helpers/CompatibilityHelper.php',
+        'Codemanas\\InactiveLogout\\Helpers\\ConcurrentLoginHelper' => __DIR__ . '/../..' . '/core/Helpers/ConcurrentLoginHelper.php',
+        'Codemanas\\InactiveLogout\\Helpers\\FormatHelper' => __DIR__ . '/../..' . '/core/Helpers/FormatHelper.php',
+        'Codemanas\\InactiveLogout\\Helpers\\NoticeHelper' => __DIR__ . '/../..' . '/core/Helpers/NoticeHelper.php',
+        'Codemanas\\InactiveLogout\\Helpers\\OptionHelper' => __DIR__ . '/../..' . '/core/Helpers/OptionHelper.php',
+        'Codemanas\\InactiveLogout\\Helpers\\RedirectHelper' => __DIR__ . '/../..' . '/core/Helpers/RedirectHelper.php',
+        'Codemanas\\InactiveLogout\\Helpers\\RoleHelper' => __DIR__ . '/../..' . '/core/Helpers/RoleHelper.php',
+        'Codemanas\\InactiveLogout\\Helpers\\SessionHelper' => __DIR__ . '/../..' . '/core/Helpers/SessionHelper.php',
+        'Codemanas\\InactiveLogout\\Helpers\\SettingsHelper' => __DIR__ . '/../..' . '/core/Helpers/SettingsHelper.php',
         'Codemanas\\InactiveLogout\\LogoutHandler' => __DIR__ . '/../..' . '/core/LogoutHandler.php',
         'Codemanas\\InactiveLogout\\Modal' => __DIR__ . '/../..' . '/core/Modal.php',
         'Codemanas\\InactiveLogout\\Requests\\GeneralSettingRequests' => __DIR__ . '/../..' . '/core/Requests/GeneralSettingRequests.php',
         'Codemanas\\InactiveLogout\\Requests\\RoleBasedSettingRequests' => __DIR__ . '/../..' . '/core/Requests/RoleBasedSettingRequests.php',
+        'Codemanas\\InactiveLogout\\Toast' => __DIR__ . '/../..' . '/core/Toast.php',
         'Codemanas\\InactiveLogout\\Users' => __DIR__ . '/../..' . '/core/Users.php',
+        'Codemanas\\InactiveLogout\\Views\\SettingsPanel' => __DIR__ . '/../..' . '/core/Views/SettingsPanel.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit7f8baa1d68670426e71692b27ea83e17::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit7f8baa1d68670426e71692b27ea83e17::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit7f8baa1d68670426e71692b27ea83e17::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit0d12dbeff2b28f81576348863b73d68d::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit0d12dbeff2b28f81576348863b73d68d::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit0d12dbeff2b28f81576348863b73d68d::$classMap;
 
         }, null, ClassLoader::class);
     }

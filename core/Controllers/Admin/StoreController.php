@@ -2,7 +2,9 @@
 
 namespace Codemanas\InactiveLogout\Controllers\Admin;
 
-use Codemanas\InactiveLogout\Helpers;
+use Codemanas\InactiveLogout\Helpers\CompatibilityHelper;
+use Codemanas\InactiveLogout\Helpers\NoticeHelper;
+use Codemanas\InactiveLogout\Helpers\OptionHelper;
 use Codemanas\InactiveLogout\Requests\GeneralSettingRequests;
 use Codemanas\InactiveLogout\Requests\RoleBasedSettingRequests;
 
@@ -10,22 +12,26 @@ class StoreController {
 
 	/**
 	 * Save general settings logic here
-	 *
+	 *F
 	 * @return void
 	 */
 	public function saveGeneralSetting() {
 		check_ajax_referer( '_nonce_action_save_timeout_settings', '_save_timeout_settings' );
 
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( __( 'Unauthorized.', 'inactive-logout' ), 403 );
+		}
+
 		do_action( 'ina_before_update_basic_settings' );
 
 		//Update Text Localizations to another field.
 		$localizationData = GeneralSettingRequests::getLocalizations();
-		Helpers::update_option( '__ina_logout_popup_localizations', $localizationData );
+		OptionHelper::update( '__ina_logout_popup_localizations', $localizationData );
 
 		$postedData = GeneralSettingRequests::get();
 
 		// If multisite is Active then Add these settings to multisite option table as well.
-		if ( Helpers::isMultisite() ) {
+		if ( OptionHelper::isMultisite() ) {
 			$overrideForAllSites = filter_input( INPUT_POST, 'idle_overrideby_multisite_setting', FILTER_SANITIZE_NUMBER_INT );
 			update_site_option( '__ina_overrideby_multisite_setting', $overrideForAllSites );
 		}
@@ -36,7 +42,7 @@ class StoreController {
 			$externalRedirectionLink = ! empty( $postedData['redirect_page_link'] ) && 'custom-page-redirect' === $postedData['redirect_page_link'] ? filter_input( INPUT_POST, 'custom_redirect_text_field' ) : false;
 			if ( ! empty( $postedData['enable_redirect'] ) && ! empty( $postedData['redirect_page_link'] ) && 'custom-page-redirect' === $postedData['redirect_page_link'] ) {
 				$postedData['custom_redirect_text_field'] = sanitize_url( $externalRedirectionLink );
-				Helpers::update_option( '__ina_custom_redirect_text_field', sanitize_url( $externalRedirectionLink ) );
+				OptionHelper::update( '__ina_custom_redirect_text_field', sanitize_url( $externalRedirectionLink ) );
 			} else {
 				$postedData['custom_redirect_text_field'] = null;
 			}
@@ -48,16 +54,16 @@ class StoreController {
 			 */
 			$postedData['logout_time'] = $save_minutes;
 			foreach ( $postedData as $key => $value ) {
-				Helpers::update_option( "__ina_{$key}", $value );
+				OptionHelper::update( "__ina_{$key}", $value );
 			}
 
 			//New method to save all data into one row
-			Helpers::update_option( "__ina_general_settings", $postedData );
+			OptionHelper::update( "__ina_general_settings", $postedData );
 		}
 
 		do_action( 'ina_after_update_basic_settings' );
 
-		Helpers::update_option( '__ina_saved_options', __( 'General Settings saved.', 'inactive-logout' ), false );
+		OptionHelper::update( '__ina_saved_options', __( 'General Settings saved.', 'inactive-logout' ), false );
 
 		wp_send_json_success();
 	}
@@ -68,6 +74,10 @@ class StoreController {
 	 * @return void
 	 */
 	public function saveRoleBasedSettings() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Unauthorized.', 'inactive-logout' ), 403 );
+		}
+
 		$postedData = RoleBasedSettingRequests::get();
 
 		$container_multi_user_arr = array();
@@ -75,14 +85,16 @@ class StoreController {
 		//Enabled multi-role
 		if ( ! empty( $postedData['ina_multiuser_roles'] ) ) {
 			foreach ( $postedData['ina_multiuser_roles'] as $k => $ina_multiuser_role ) {
-				$user_timeout_minutes               = ! empty( $postedData['ina_individual_user_timeout'][ $k ] ) ? absint( $postedData['ina_individual_user_timeout'][ $k ] ) : 15;
-				$redirect_page_link                 = $postedData['ina_redirect_page_individual_user'][ $ina_multiuser_role ] ?? null;
+				$user_timeout_minutes = ! empty( $postedData['ina_individual_user_timeout'][ $ina_multiuser_role ] ) ? absint( $postedData['ina_individual_user_timeout'][ $ina_multiuser_role ] ) : 15;
+				$redirect_page_link   = !empty( $postedData['ina_redirect_page_individual_user'][ $ina_multiuser_role ] )
+					? esc_url_raw( trim( $postedData['ina_redirect_page_individual_user'][ $ina_multiuser_role ] ) )
+					: '';
 				$disabled_for_user                  = ! empty( $postedData['ina_disable_inactive_logout'][ $ina_multiuser_role ] );
 				$disabled_for_user_concurrent_login = ! empty( $postedData['ina_disable_inactive_concurrent_login'][ $ina_multiuser_role ] );
 
 				// Validate URL
-				if ( $redirect_page_link && filter_var( $redirect_page_link, FILTER_VALIDATE_URL ) === false ) {
-					$redirect_page_link = false;
+				if ( empty( $redirect_page_link ) || ! wp_http_validate_url( $redirect_page_link ) ) {
+					$redirect_page_link = '';
 				}
 
 				$container_multi_user_arr[] = array(
@@ -95,21 +107,29 @@ class StoreController {
 			}
 		}
 
-		do_action( 'ina_before_update_adv_settings', $container_multi_user_arr );
+		// Outdated Pro versions still render and save table rows, so keep their
+		// callbacks out of the current card-based role settings flow.
+		$pro_integrations_enabled = ! CompatibilityHelper::hasIncompatibleProVersion();
 
-		Helpers::update_option( '__ina_enable_timeout_multiusers', $postedData['ina_enable_different_role_timeout'] );
-		if ( ! empty( $postedData['ina_enable_different_role_timeout'] ) ) {
-			Helpers::update_option( '__ina_multiusers_settings', $container_multi_user_arr );
+		if ( $pro_integrations_enabled ) {
+			do_action( 'ina_before_update_adv_settings', $container_multi_user_arr );
 		}
 
-		do_action( 'ina_after_update_adv_settings', $container_multi_user_arr );
+		OptionHelper::update( '__ina_enable_timeout_multiusers', $postedData['ina_enable_different_role_timeout'] );
+		if ( ! empty( $postedData['ina_enable_different_role_timeout'] ) ) {
+			OptionHelper::update( '__ina_multiusers_settings', $container_multi_user_arr );
+		}
 
-		Helpers::set_message( __( 'Role based settings saved.', 'inactive-logout' ) );
+		if ( $pro_integrations_enabled ) {
+			do_action( 'ina_after_update_adv_settings', $container_multi_user_arr );
+		}
+
+		NoticeHelper::setMessage( __( 'Role based settings saved.', 'inactive-logout' ) );
 	}
 
 	public function resetRoleBasedSettings() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			exit;
+			wp_send_json_error( __( 'Unauthorized.', 'inactive-logout' ), 403 );
 		}
 
 		check_ajax_referer( '_ina_security_nonce', 'security' );
@@ -124,7 +144,7 @@ class StoreController {
 			delete_site_option( '__ina_multiusers_settings' );
 		}
 
-		Helpers::update_option( '__ina_saved_options', __( 'Role based settings reset.', 'inactive-logout' ), false );
+		OptionHelper::update( '__ina_saved_options', __( 'Role based settings reset.', 'inactive-logout' ), false );
 
 		wp_send_json( array(
 			'code' => 1,
